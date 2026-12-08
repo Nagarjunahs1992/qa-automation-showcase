@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %} · Dashboard{% endblock %}
+{% block body %}
+<h1 data-testid="page-title">Dashboard</h1>
+<div class="tiles">
+  <div class="card"><span>Networks</span><b data-testid="tile-networks">{{ networks }}</b></div>
+  <div class="card"><span>Devices</span><b data-testid="tile-devices">{{ devices }}</b></div>
+  <div class="card"><span>Online</span><b data-testid="tile-online">{{ online }}</b></div>
+</div>
+{% endblock %}

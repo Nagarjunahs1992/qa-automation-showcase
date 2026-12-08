@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %} · Devices{% endblock %}
+{% block body %}
+<h1 data-testid="page-title">Edge devices</h1>
+<table data-testid="devices-table"><thead><tr><th>Name</th><th>Serial</th><th>Type</th><th>Status</th><th>AI scenario</th></tr></thead><tbody>
+{% for d in items %}<tr data-testid="device-row" data-serial="{{ d.serial }}"><td>{{ d.name }}</td><td>{{ d.serial }}</td><td>{{ d.type }}</td>
+<td><span class="pill {{ d.status }}" data-testid="device-status">{{ d.status }}</span></td>
+<td>{% if d.scenario %}{{ d.scenario.scenario }} ({{ d.scenario.status }}){% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" data-testid="empty-state">No devices registered</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

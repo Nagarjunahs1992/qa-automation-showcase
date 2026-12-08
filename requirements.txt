@@ -1,0 +1,11 @@
+# demo app (system under test)
+fastapi>=0.110
+uvicorn>=0.29
+jinja2>=3.1
+python-multipart>=0.0.9
+# framework
+pytest>=8.0
+pytest-playwright>=0.5
+pytest-html>=4.1
+python-dotenv>=1.0
+requests>=2.31

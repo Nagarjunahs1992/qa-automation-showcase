@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetDash Demo{% block title %}{% endblock %}</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+{% if user %}
+<header class="bar"><b>NetDash <small>demo</small></b>
+  <nav><a href="/dashboard" data-testid="nav-dashboard">Dashboard</a><a href="/networks" data-testid="nav-networks">Networks</a><a href="/devices" data-testid="nav-devices">Devices</a></nav>
+  <span class="who" data-testid="current-user">{{ user }}</span><a href="/logout" data-testid="logout">Log out</a></header>
+{% endif %}
+<main>{% block body %}{% endblock %}</main>
+</body></html>

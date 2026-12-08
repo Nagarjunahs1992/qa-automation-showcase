@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %} · Login{% endblock %}
+{% block body %}
+<form class="card narrow" method="post" action="/login" data-testid="login-form">
+  <h1>Sign in to NetDash</h1>
+  {% if error %}<p class="err" data-testid="login-error">{{ error }}</p>{% endif %}
+  <label>Email<input name="email" type="email" data-testid="email"></label>
+  <label>Password<input name="password" type="password" data-testid="password"></label>
+  <button data-testid="login-submit">Sign in</button>
+  <p class="hint">Demo accounts: admin@netdash.demo / Demo@1234 · viewer@netdash.demo / View@1234</p>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %} · Networks{% endblock %}
+{% block body %}
+<div class="row"><h1 data-testid="page-title">Networks</h1><a class="btn" href="/networks/new" data-testid="add-network">+ Add network</a></div>
+{% if request.query_params.get('created') %}<p class="ok" data-testid="toast">Network "{{ request.query_params.get('created') }}" created</p>{% endif %}
+<form method="get" class="search"><input name="q" value="{{ q }}" placeholder="Search name or SSID" data-testid="search"><button data-testid="search-submit">Search</button></form>
+<table data-testid="networks-table"><thead><tr><th>Name</th><th>VLAN</th><th>SSID</th><th>Security</th><th></th></tr></thead><tbody>
+{% for n in items %}<tr data-testid="network-row" data-name="{{ n.name }}"><td class="name">{{ n.name }}</td><td>{{ n.vlan }}</td><td>{{ n.ssid }}</td><td>{{ n.security|upper }}</td>
+<td><form method="post" action="/networks/{{ n.id }}/delete"><button class="link" data-testid="delete-{{ n.name }}">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="5" data-testid="empty-state">No networks found</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

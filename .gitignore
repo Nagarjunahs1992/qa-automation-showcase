@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+reports/
+test-results/
+.pytest_cache/
+# real environment files for shared environments stay out of git
+config/environments/*.env
+!config/environments/local.env
+!config/environments/ci.env

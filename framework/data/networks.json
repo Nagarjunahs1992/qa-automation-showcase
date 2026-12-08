@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {"id": "wpa3-corporate", "name": "Branch-Office", "ssid": "Branch-WiFi", "security": "wpa3", "passphrase": "Str0ngPass!"},
+    {"id": "wpa2-store",     "name": "Store_Floor",   "ssid": "Store",        "security": "wpa2", "passphrase": "12345678"},
+    {"id": "open-guest",     "name": "Lobby Guest",   "ssid": "Lobby",        "security": "open", "passphrase": ""}
+  ],
+  "invalid": [
+    {"id": "name-too-short",      "name": "ab",          "vlan": "300", "ssid": "X",   "security": "open", "passphrase": "",        "error": "at least 3 characters"},
+    {"id": "vlan-out-of-range",   "name": "Bad-VLAN",    "vlan": "5000","ssid": "X",   "security": "open", "passphrase": "",        "error": "less than or equal to 4094"},
+    {"id": "wpa2-short-pass",     "name": "Short-Pass",  "vlan": "301", "ssid": "X",   "security": "wpa2", "passphrase": "1234",    "error": "8-63 characters"},
+    {"id": "open-with-pass",      "name": "Open-Pass",   "vlan": "302", "ssid": "X",   "security": "open", "passphrase": "secret123","error": "must be empty"},
+    {"id": "special-chars-name",  "name": "Net<script>", "vlan": "303", "ssid": "X",   "security": "open", "passphrase": "",        "error": "letters, digits"}
+  ]
+}

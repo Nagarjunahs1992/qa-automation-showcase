@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %} · New network{% endblock %}
+{% block body %}
+<form class="card narrow" method="post" action="/networks/new" data-testid="network-form">
+  <h1>Add network</h1>
+  {% for e in errors %}<p class="err" data-testid="form-error">{{ e }}</p>{% endfor %}
+  <label>Name<input name="name" value="{{ form.name or '' }}" data-testid="net-name"></label>
+  <label>VLAN ID<input name="vlan" value="{{ form.vlan or '' }}" data-testid="net-vlan"></label>
+  <label>SSID<input name="ssid" value="{{ form.ssid or '' }}" data-testid="net-ssid"></label>
+  <label>Security<select name="security" data-testid="net-security">
+    {% for s in ['open','wpa2','wpa3'] %}<option value="{{ s }}" {% if form.security==s %}selected{% endif %}>{{ s|upper }}</option>{% endfor %}</select></label>
+  <label>Passphrase<input name="passphrase" type="password" data-testid="net-passphrase"></label>
+  <button data-testid="net-save">Save network</button>
+</form>
+{% endblock %}
